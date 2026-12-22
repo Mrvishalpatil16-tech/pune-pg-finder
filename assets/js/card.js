@@ -17,10 +17,11 @@ function thumbnail(pg, root) {
 
 const callButton = (pg) => (pg.phone
   ? `<a class="btn btn-primary" href="tel:${pg.phone}" aria-label="Call ${esc(pg.name)} on ${formatPhone(pg.phone)}">${icon('phone')}Call</a>`
-  : `<span class="btn btn-disabled">${icon('phone')}No phone</span>`);
+  : '');
 
 export function cardHtml(pg, { root, office, km }) {
   const notes = [
+    !pg.phone && 'No phone number listed.',
     pg.reviews < FEW_REVIEWS && 'Few reviews, so visit before trusting the stars.',
     pg.note && `${esc(pg.note)}.`,
   ].filter(Boolean);

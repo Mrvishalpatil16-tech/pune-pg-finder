@@ -142,8 +142,7 @@ button {
   padding: 0;
 }
 
-.btn:disabled,
-.btn-disabled {
+.btn:disabled {
   border-color: var(--line);
   background: var(--sky);
   color: var(--muted);
@@ -451,6 +450,10 @@ button {
   stroke: none;
 }
 
+.pg-rating span {
+  white-space: nowrap;
+}
+
 .pg-rating span,
 .pg-facts {
   color: var(--muted);
@@ -504,12 +507,14 @@ button {
 .pg-actions {
   grid-area: actions;
   display: flex;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
 }
 
 .pg-actions .btn:not(.btn-icon) {
   flex: 1 1 auto;
-  padding: 0 8px;
+  min-width: max-content;
+  padding: 0 7px;
 }
 
 .pg-actions .btn:not(.btn-icon) .icon {
@@ -868,6 +873,10 @@ legend {
     font-size: 16px;
   }
 
+  .pg-actions .btn:not(.btn-icon) {
+    font-size: 15px;
+  }
+
   .header-actions .btn {
     gap: 4px;
     padding: 0 8px;
@@ -981,6 +990,22 @@ legend {
 
   footer {
     padding-bottom: 32px;
+  }
+}
+
+/* Where the list is narrow, action buttons drop their icons to keep the words readable. */
+@media (min-width: 600px) and (max-width: 719px), (min-width: 1024px) and (max-width: 1439px) {
+  .pg {
+    grid-template-columns: 148px minmax(0, 1fr) auto;
+    column-gap: 14px;
+  }
+
+  .pg-actions .btn:not(.btn-icon) {
+    padding: 0 7px;
+  }
+
+  .pg-actions .btn:not(.btn-icon) .icon {
+    display: none;
   }
 }
 
