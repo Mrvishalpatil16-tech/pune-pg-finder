@@ -1,38 +1,47 @@
 # Pune PG Finder
 
-Compare 206 PGs in Pune by area, with photos, Google ratings and road distance to Cerebrum IT Park, Kalyani Nagar.
+Find a PG in Pune near your office. Compare 206 PGs by distance, Google rating, photos and phone number.
 
 **Live site:** https://mrvishalpatil16-tech.github.io/pune-pg-finder/
 
+![Pune PG Finder](assets/images/social-card.png)
+
 ## Features
 
-- Area tabs: Kalyani Nagar, Chandan Nagar, Kharadi, Yerawada, Viman Nagar, Wadgaon Sheri, Hinjewadi
-- Filters: stars, distance, number of reviews, who can stay, has photos, has phone number
-- Sort by stars, distance or reviews, and search by name
+- Set your office by search, current location or a tap on the map. Every distance updates by road
+- See all PGs on a map, or browse 7 areas: Kalyani Nagar, Chandan Nagar, Kharadi, Yerawada, Viman Nagar, Wadgaon Sheri and Hinjewadi
+- Filter by rating, distance, number of reviews, who can stay, photos and phone number
 - Shortlist and hide PGs, with undo. Choices are saved in your browser
-- Direct links to Google Maps, directions and phone numbers
+- Call a PG, get directions or read its Google reviews
 
 ## Project structure
 
 ```text
 .
-├── index.html               Finder page
+├── index.html               Home page (generated)
 ├── areas/<area>/index.html  Page for each area (generated)
 ├── sitemap.xml              Page list for search engines (generated)
-├── assets/
-│   ├── css/styles.css       Styles, with light and dark themes
-│   ├── images/              Icon and sharing image
-│   ├── js/
-│   │   ├── main.js          Entry point: state, events and rendering
-│   │   ├── card.js          Builds one PG card
-│   │   ├── filters.js       Filter and sort rules
-│   │   ├── format.js        Text and links for one PG
-│   │   ├── storage.js       Shortlist and view, kept in localStorage
-│   │   ├── toast.js         Undo message
-│   │   └── config.js        Site address, areas, landmark and labels
-│   └── photos/<area>/       One photo strip per PG
+├── templates/page.html      Markup for every page
+├── scripts/build.js         Builds the pages and sitemap
 ├── data/pgs.json            All PG records
-└── scripts/build.js         Builds the area pages and sitemap
+└── assets/
+    ├── css/styles.css       Design tokens and styles
+    ├── images/              Icon and sharing image
+    ├── photos/<area>/       PG photos
+    ├── vendor/leaflet/      Map library
+    └── js/
+        ├── main.js          Entry point: state, events and rendering
+        ├── card.js          One PG in the list
+        ├── distance.js      Road and straight-line distances
+        ├── filters.js       Filter and sort rules
+        ├── format.js        Text and links for one PG
+        ├── map.js           Map and pins
+        ├── office.js        Office picker
+        ├── gallery.js       Photo viewer
+        ├── dialog.js        Close behaviour for dialogs
+        ├── storage.js       Saved choices, kept in localStorage
+        ├── toast.js         Undo message
+        └── config.js        Site address, areas, offices and labels
 ```
 
 It is a static site with no dependencies. The build script needs Node.js 18 or later.
@@ -49,9 +58,9 @@ Then open http://localhost:8000.
 
 ## Update a PG
 
-Edit its record in `data/pgs.json`. To add one, copy a record, give it a new `id`, and set `area` to an id from `assets/js/config.js`. Put its photo in `assets/photos/<area>/`, or set `photo` to `null`.
+Edit its record in `data/pgs.json`. To add one, copy a record, give it a new `id`, and set `area` to an id from `assets/js/config.js`. Put its photos in `assets/photos/<area>/`, or leave `photos` as an empty list.
 
-Then rebuild the area pages and sitemap:
+Then rebuild the pages and sitemap:
 
 ```bash
 npm run build
@@ -65,4 +74,6 @@ Own a PG listed here, or found a mistake? [Open an issue](https://github.com/Mrv
 
 ## Data sources
 
-Ratings, phone numbers and photos are from Google Maps, 22 December 2026. Photos belong to their uploaders. Distances are road estimates from OpenStreetMap data.
+Ratings, phone numbers and photos are from Google Maps, 22 December 2026. Photos belong to their uploaders.
+
+The map, office search and road distances use the public [OpenStreetMap](https://www.openstreetmap.org/copyright), [Nominatim](https://nominatim.org/) and [OSRM](https://project-osrm.org/) servers. They are meant for light use, so switch to a paid or self-hosted service if the site gets heavy traffic. If routing is unavailable, the page shows straight-line distances and says so.

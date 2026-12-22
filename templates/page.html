@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<!-- Generated from templates/page.html by scripts/build.js. Edit the template, then run npm run build. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{{title}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{url}}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pune PG Finder">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{url}}">
+  <meta property="og:image" content="{{siteUrl}}assets/images/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pune PG Finder: find a PG near your office">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#eff5ff">
+  <link rel="icon" href="{{root}}assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Mukta:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="{{root}}assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="{{root}}assets/css/styles.css?v={{version}}">
+  <script type="application/ld+json">
+{{schema}}
+  </script>
+  <script type="importmap">
+{{importMap}}
+  </script>
+  <script defer src="{{root}}assets/vendor/leaflet/leaflet.js"></script>
+  <script type="module" src="{{root}}assets/js/main.js?v={{version}}"></script>
+</head>
+<body data-root="{{root}}" data-area="{{area}}">
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <symbol id="icon-star" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.6 2.9 6 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5L2.6 9.5l6.5-.9z"/></symbol>
+    <symbol id="icon-heart" viewBox="0 0 24 24"><path class="fillable" d="M12 20.3S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.1-8.5 11-8.5 11z"/></symbol>
+    <symbol id="icon-hide" viewBox="0 0 24 24"><path d="M4 4l16 16M10 6.2A9.6 9.6 0 0 1 12 6c6 0 9.5 6 9.5 6a16 16 0 0 1-3 3.6M6.4 7.6A15.6 15.6 0 0 0 2.5 12S6 18 12 18a9.3 9.3 0 0 0 4.2-1M10 10a3 3 0 0 0 4 4"/></symbol>
+    <symbol id="icon-phone" viewBox="0 0 24 24"><path d="M6 3.500h3l1.5 4.5-2 1.500a12 12 0 0 0 6 6l1.5-2 4.5 1.500v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4 5.7 2 2 0 0 1 6 3.500z"/></symbol>
+    <symbol id="icon-route" viewBox="0 0 24 24"><path d="M12 2.8 21.2 12 12 21.2 2.8 12zM9 15v-3.500h6M12.8 9l2.5 2.5-2.5 2.5"/></symbol>
+    <symbol id="icon-pin" viewBox="0 0 24 24"><path d="M12 21.500s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="icon-photo" viewBox="0 0 24 24"><path d="M3.5 5h17v14h-17zM4 17l5-5 4 4 3-3 4 4"/><circle cx="15.5" cy="9" r="1.5"/></symbol>
+    <symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+    <symbol id="icon-filter" viewBox="0 0 24 24"><path d="M3 7h9M18 7h3M3 17h3M12 17h9"/><circle cx="15" cy="7" r="3"/><circle cx="9" cy="17" r="3"/></symbol>
+    <symbol id="icon-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></symbol>
+    <symbol id="icon-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+    <symbol id="icon-back" viewBox="0 0 24 24"><path d="m15 5-7 7 7 7"/></symbol>
+    <symbol id="icon-next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="icon-map" viewBox="0 0 24 24"><path d="m3 6 6-2.5 6 2.5 6-2.500V18l-6 2.500L9 18l-6 2.500zM9 3.500V18M15 6v14.5"/></symbol>
+    <symbol id="icon-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.1M3.5 12h.1M3.5 18h.1"/></symbol>
+    <symbol id="icon-office" viewBox="0 0 40 48"><path fill="#1a56db" stroke="#fff" stroke-width="2" d="M20 47 11 37H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v27a4 4 0 0 1-4 4h-5z"/><path fill="none" stroke="#fff" stroke-width="2.5" d="M11 14h18v14H11zM16 14v-4h8v4M11 20h18"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="header-bar">
+    <a class="brand" href="{{home}}"><img src="{{root}}assets/images/favicon.svg" width="34" height="38" alt="">Pune PG Finder</a>
+    <div class="header-actions">
+      <button class="btn btn-quiet" type="button" data-mode="fav" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-heart"/></svg>Shortlist <span class="tally">0</span></button>
+      <button class="btn btn-quiet" type="button" data-mode="hide" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#icon-hide"/></svg>Hidden <span class="tally">0</span></button>
+    </div>
+  </div>
+  <div class="intro">
+    <div>
+      <h1>{{heading}}</h1>
+      <p>{{intro}}</p>
+    </div>
+    <button class="office-field" type="button" data-choose-office>
+      <svg class="icon" aria-hidden="true"><use href="#icon-pin"/></svg>
+      <span><small>Your office</small><b id="office-name">{{office}}</b></span>
+      <span class="btn btn-primary">Change</span>
+    </button>
+  </div>
+</header>
+
+<div class="toolbar">
+  <button class="btn" type="button" id="filters-open"><svg class="icon" aria-hidden="true"><use href="#icon-filter"/></svg>Filters <span class="tally" id="filter-count"></span></button>
+  <div class="chips" role="group" aria-label="Area">
+    {{areaTabs}}
+  </div>
+</div>
+
+<div class="layout">
+  <main class="results">
+    <div class="results-head">
+      <label class="field"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input id="search" type="search" placeholder="PG name" aria-label="Search PG name"></label>
+      <label class="field field-select">Sort<select id="order"><option value="rating">Top rated</option><option value="distance">Nearest</option><option value="reviews">Most reviews</option></select></label>
+      <p class="results-note"><b id="count" aria-live="polite">{{count}}</b> <span id="distance-note">Distances are by road to {{office}}.</span></p>
+    </div>
+    <div class="pg-list" id="list">
+{{cards}}
+    </div>
+    <div class="empty" id="empty" hidden><p></p><button class="btn btn-primary" type="button">Show all PGs</button></div>
+  </main>
+  <aside class="map-pane" aria-label="Map of PGs"><div id="map"></div></aside>
+</div>
+<button class="btn map-toggle" type="button" id="map-toggle"><svg class="icon" aria-hidden="true"><use href="#icon-map"/></svg><span>Map</span></button>
+
+<section class="guide">
+  <div>
+    <h2>Before you pay a deposit</h2>
+    <ul>
+      <li><b>Ask the full cost.</b> Google Maps does not list rent. Ask about rent, food, electricity and notice period.</li>
+      <li><b>Confirm who can stay.</b> We take it from the PG’s name, so check by phone.</li>
+      <li><b>See the actual room.</b> Photos may show a different room, and a few 5-star reviews tell you little.</li>
+    </ul>
+  </div>
+  <nav aria-label="PGs by area">
+    <h2>PGs by area</h2>
+    <ul class="area-links">
+      {{areaLinks}}
+    </ul>
+  </nav>
+</section>
+
+<footer>
+  <p>Ratings, phone numbers and photos are from Google Maps, collected on {{date}}. Photos belong to their uploaders. This independent list is not run by any PG or by Google. Women-only PGs are not listed.</p>
+  <p>Office search, map and road distances use <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> services, which receive the location you choose. Your office and shortlist are saved only in this browser.</p>
+  <p>Own a PG listed here, or found a mistake? <a href="{{reportUrl}}">Ask for a correction or removal</a>.</p>
+</footer>
+
+<dialog class="sheet" id="filters" aria-labelledby="filters-title">
+  <div class="sheet-head"><h2 id="filters-title">Filters</h2><button class="btn btn-icon" type="button" data-close aria-label="Close"><svg class="icon"><use href="#icon-close"/></svg></button></div>
+  <form class="sheet-body">
+    <fieldset><legend>Google rating</legend>{{ratingOptions}}</fieldset>
+    <fieldset><legend>Distance from your office</legend>{{kmOptions}}</fieldset>
+    <fieldset><legend>Number of reviews</legend>{{reviewOptions}}</fieldset>
+    <fieldset><legend>Who can stay</legend>{{stayOptions}}</fieldset>
+    <fieldset><legend>Must have</legend><label class="chip"><input type="checkbox" name="hasPhoto">Photos</label><label class="chip"><input type="checkbox" name="hasPhone">Phone number</label></fieldset>
+  </form>
+  <div class="sheet-foot"><button class="btn" type="button" id="filters-clear">Clear all</button><button class="btn btn-primary" type="button" id="filters-apply" data-close>Show PGs</button></div>
+</dialog>
+
+<dialog class="sheet sheet-tall" id="office-dialog" aria-labelledby="office-title">
+  <div class="sheet-head"><h2 id="office-title">Where is your office?</h2><button class="btn btn-icon" type="button" data-close aria-label="Close"><svg class="icon"><use href="#icon-close"/></svg></button></div>
+  <div class="sheet-body">
+    <form class="office-form"><label class="field"><svg class="icon" aria-hidden="true"><use href="#icon-search"/></svg><input id="office-search" type="search" placeholder="Company, building or area" aria-label="Search for your office" enterkeyhint="search"></label><button class="btn btn-primary">Search</button></form>
+    <p class="hint" id="office-status" role="status"></p>
+    <div id="office-results"></div>
+    <div class="chips" id="office-popular" role="group" aria-label="Popular offices"></div>
+    <div class="office-map-wrap"><div id="office-map"></div><button class="btn" type="button" id="office-locate"><svg class="icon" aria-hidden="true"><use href="#icon-locate"/></svg>Use my location</button></div>
+  </div>
+  <div class="sheet-foot"><p>Selected <b id="office-chosen"></b></p><button class="btn btn-primary" type="button" id="office-confirm" disabled>Set as my office</button></div>
+</dialog>
+
+<dialog class="sheet" id="gallery" aria-labelledby="gallery-title">
+  <div class="sheet-head"><h2 id="gallery-title"></h2><button class="btn btn-icon" type="button" data-close aria-label="Close"><svg class="icon"><use href="#icon-close"/></svg></button></div>
+  <div class="gallery-track" tabindex="0" aria-label="Photos"></div>
+  <div class="sheet-foot"><button class="btn btn-icon" type="button" data-step="-1" aria-label="Previous photo"><svg class="icon"><use href="#icon-back"/></svg></button><span id="gallery-count" aria-live="polite"></span><button class="btn btn-icon" type="button" data-step="1" aria-label="Next photo"><svg class="icon"><use href="#icon-next"/></svg></button><a class="btn" id="gallery-more" target="_blank" rel="noopener">Google Maps</a></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden><span></span><button class="btn" type="button">Undo</button></div>
+</body>
+</html>

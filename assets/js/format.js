@@ -1,33 +1,27 @@
-// Text and links for one PG, shared by the live page and the area page build.
-import { AREAS, FEW_REVIEWS, LANDMARK, STAY_LABELS } from './config.js';
+// Text and links for one PG, shared by the browser and the page build.
+import { AREAS, STAY_LABELS } from './config.js';
 
+const ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 const areaNames = Object.fromEntries(AREAS.map(({ id, name }) => [id, name]));
 
+export const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ESCAPES[char]);
 export const plural = (count, word) => `${count} ${word}${count === 1 ? '' : 's'}`;
+export const areaName = (pg) => areaNames[pg.area];
+export const stayLabel = (pg) => STAY_LABELS[pg.stay] ?? 'Ask who can stay';
+export const formatKm = (km) => (km < 100 ? km.toFixed(1) : String(Math.round(km)));
 
 export const mapsUrl = (pg) => `https://www.google.com/maps?cid=${pg.cid}`;
 
-export function routeUrl(pg) {
+export function directionsUrl(pg, office) {
   const params = new URLSearchParams({
     api: '1',
     origin: `${pg.lat},${pg.lng}`,
-    destination: LANDMARK.destination,
+    destination: `${office.lat},${office.lng}`,
   });
   return `https://www.google.com/maps/dir/?${params}`;
 }
 
-export function callText(pg) {
-  const local = pg.phone.replace('+91', '');
-  return `Call ${local.slice(0, 5)} ${local.slice(5)}`;
-}
-
-export const distanceText = (pg) => `${pg.distanceKm.toFixed(1)} km to ${LANDMARK.name}`;
-
-export const photoAlt = (pg) => `${pg.name}, PG in ${areaNames[pg.area]}, Pune`;
-
-export function detailsText(pg) {
-  const parts = [areaNames[pg.area]];
-  if (pg.stay) parts.push(STAY_LABELS[pg.stay]);
-  if (pg.reviews < FEW_REVIEWS) parts.push('Few reviews, so visit before trusting the stars');
-  return parts.join(' · ');
+export function formatPhone(phone) {
+  const local = phone.replace('+91', '');
+  return `${local.slice(0, 5)} ${local.slice(5)}`;
 }
